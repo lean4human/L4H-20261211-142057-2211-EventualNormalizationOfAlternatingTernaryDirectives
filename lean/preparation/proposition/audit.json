@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The identity gives ordinary reversal. An exchange fixes exactly one letter, and a word can have more than one fixing antimorphism.",
+      "clause": "alphabet-antimorphisms",
+      "conclusion": "A word is fixed when reversing the list after applying the letter map produces the original list.",
+      "definitions": "An antimorphism reverses the order of letters and applies its letter map. The identity and the three transpositions exhaust the involutions on three letters.",
+      "dependencies": "The target implements letter mapping and reversal directly using list operations.",
+      "hypotheses": "The tail exchange must move a letter. Other directive positions may use any of the four involutory maps.",
+      "nonvacuity": "All four word maps exist on the fixed alphabet even when the generated word uses only part of it.",
+      "quantifiers": "Every finite word is a list on the fixed three-letter type. Each witness that fixes a prefix uses an involution of this type.",
+      "scope_and_credit": "Florian and Dvořáková define these four maps and their fixed words on printed page Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix length may be zero and both letters may equal the exchange’s fixed letter. The entry at index zero is unused in the one-based directives.",
+      "clause": "paired-alternating-tail",
+      "conclusion": "The stages tested in the conclusion belong to these specific directives throughout.",
+      "definitions": "The entries numbered one through the common prefix length encode both finite prefixes. The tail starts by pairing the first letter with reversal.",
+      "dependencies": "Corollary Nine gives the alternating form and Lemma Ten expressly specifies equal prefix lengths. Insertion at a cut already within an alternating tail leaves that input unchanged.",
+      "hypotheses": "The exchange sends the first letter to the second and moves a letter. Each directive map is an involution, and both tails start at the same offset.",
+      "nonvacuity": "An exchange fixing the repeated letter admits a constant word. Example Twenty-Three gives a valid alternation with distinct letters and nonempty finite prefixes.",
+      "quantifiers": "The common prefix length, both tail letters, the exchange, the directives and the generated data are universally quantified. The paired equalities hold for every natural pair index.",
+      "scope_and_credit": "This is the range of alternating outputs in the authors’ page Eight question. Proposition Twenty-Two establishes their periodicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input itself is eligible when already fixed. Appending a letter before closure supplies strict stage growth.",
+      "clause": "shortest-fixed-extension",
+      "conclusion": "The candidate length is at most the length of every comparator, as required by the source minimum condition.",
+      "definitions": "The prefix relation is the existence of a suffix whose concatenation with the initial word gives the entire word.",
+      "dependencies": "A shortest extension is determined by its prefix and reflected suffix because a fixed extension of at most twice the input length exists.",
+      "hypotheses": "Both the candidate and each comparator must extend the input and be fixed by the same antimorphism.",
+      "nonvacuity": "Concatenating the input with its image under the involution gives a fixed extension, including for empty input.",
+      "quantifiers": "The minimality comparison ranges over every finite word extending the input and fixed by the given antimorphism.",
+      "scope_and_credit": "Printed page Three defines the shortest fixed extension with both prefix and fixed-word requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Stage zero is empty. The first closure uses directive entry one and the same indexing convention persists.",
+      "clause": "closure-iteration",
+      "conclusion": "Every successor extends the previous stage by at least one letter, producing the nested stages of the given directive.",
+      "definitions": "Each successor is the shortest fixed extension after the specified single directive letter is appended.",
+      "dependencies": "The shortest extension relation and the base value and recurrence express Definition One on printed page Four.",
+      "hypotheses": "The same successor index picks the letter and the antimorphism. The previous stage precedes the new letter.",
+      "nonvacuity": "The fixed extension obtained from involutivity makes each step realizable including for a constant word.",
+      "quantifiers": "The empty stage is specified once and the successor recursion holds at every natural stage index.",
+      "scope_and_credit": "These stages belong to the same fixed directive throughout the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length prefix is empty and the infinite word can have support strictly smaller than the alphabet.",
+      "clause": "generated-limit",
+      "conclusion": "The finite segments determine the infinite word at every natural position because the stage lengths grow without bound.",
+      "definitions": "The length-indexed finite list reads exactly the initial positions of the infinite word, starting at zero.",
+      "dependencies": "Definition One uses the nested closure stages to define the generated word. The target presents that word by agreement with those same stages.",
+      "hypotheses": "Agreement with every stage is an explicit premise. Unbounded lengths follow from the closure recurrence and the appended letter.",
+      "nonvacuity": "The nested stages with unbounded lengths produce a consistent infinite word.",
+      "quantifiers": "Every stage must agree with the infinite word throughout its own length.",
+      "scope_and_credit": "Full alphabet support occurs in the separate periodicity conjecture. The source question uses the given three-letter alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff length itself lies outside the condition. Each finite length bound can be dominated by a stage length by strict and unbounded growth.",
+      "clause": "uniform-cutoff-and-stage-coverage",
+      "conclusion": "The identical prefix word must occur as a stage of the original sequence at an index strictly larger than the cutoff.",
+      "definitions": "Finite prefixes are represented by their lengths and initial lists. A qualifying prefix is fixed by at least one ternary involutory antimorphism.",
+      "dependencies": "The target states the affirmative proposition and tests word equality, involutivity and strict length using the frozen definitions.",
+      "hypotheses": "The length must strictly exceed the cutoff stage length. The witness for a fixed prefix ranges over all four antimorphisms.",
+      "nonvacuity": "The alternating stages supply arbitrarily long fixed prefixes. The conclusion also covers any sufficiently long fixed prefixes that might be skipped.",
+      "quantifiers": "For each valid directive there is a single cutoff stage before the universal prefix length. Each qualifying length may use its own later stage witness.",
+      "scope_and_credit": "The page Eight question and the normalization definition require full coverage. Lemma Ten gives partial coverage for two types of prefixes with designated next letters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d1dacf855af17ef89807d12e728e34347f1fd9560257d9dbdb28f06c74131ef",
+  "repository": "lean4human/L4H-20261211-142057-2211-EventualNormalizationOfAlternatingTernaryDirectives",
+  "reviewer_operation": "site-review-My-inmQ0b2tV5iPppKQtna4J3Q3izZYCerZHKekyv-k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph between Corollary Nine and Lemma Ten in the first arXiv version by Josef Florian and Ľubomíra Dvořáková asks about eventual normalization of the specific alternating directive. The frozen manuscript and Lean retain the paired tail, shortest closure, generated infinite word and eventual coverage by those same stages. The prefix condition uses all four involutory antimorphisms. Conjecture Twenty-Nine separately asks for a periodicity equivalence under normalization and full alphabet support.",
+  "source_digest": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325",
+  "target_id": "proposition"
+}
