@@ -24,6 +24,30 @@
           "value": "该问题考察原文构造的交替指令能否逐步列出所生成无限词的全部充分长的伪回文前缀。"
         }
       },
+      "review": {
+        "boundary_cases": "The common finite prefix may be empty, the two tail letters may coincide, and the cutoff may be zero. The word can use fewer than three letters.",
+        "correspondence": {
+          "conclusion": "There is a single stage cutoff. Every longer finite prefix fixed by any of the four involutory antimorphisms must occur as a later stage of the given directive.",
+          "correspondence": "Finite prefixes of the generated word are determined by their lengths, so quantifying over lengths with a fixed-word condition describes the requested prefixes.",
+          "definitions": "The four antimorphisms, shortest fixed extension and construction from the empty word agree with printed pages Three through Six.",
+          "hypotheses": "The alphabet has three letters and the directives have equal length initial segments followed by the specified alternating pairs. The generated stages use those same directives.",
+          "reviewer": "site-review-My-inmQ0b2tV5iPppKQtna4J3Q3izZYCerZHKekyv-k",
+          "scope": "This is the independently posed question on printed page Eight and applies to the alternating output of the construction. It includes any word support on the fixed alphabet.",
+          "source_statement": "Between Corollary Nine and Lemma Ten the authors ask whether their constructed alternating directive becomes normalized from some stage onward."
+        },
+        "dependencies": "The target encodes the definitions in Mathlib. Lemma Ten gives partial prefix coverage and Proposition Twenty-Two establishes periodicity.",
+        "domains": "Letters occupy a three-element finite type, words are lists, and infinite words, directives and stages are indexed by natural numbers.",
+        "evidence": {
+          "audit_sha256": "0318ba0e902b295860b01a59ea30f23a7813bf6bf981903cc1aa8cbaf0f78cbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d1dacf855af17ef89807d12e728e34347f1fd9560257d9dbdb28f06c74131ef"
+        },
+        "nonvacuity": "An exchange fixing a repeated letter gives a valid constant-word directive. Example Twenty-Three has distinct alternating letters.",
+        "preparer": "site-publication-331931956238d4c97fc60e064fe8d4d8b198e319",
+        "reviewer": "site-review-My-inmQ0b2tV5iPppKQtna4J3Q3izZYCerZHKekyv-k",
+        "source_sha256": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325",
+        "target_digest": "7e8dc2b6fa66afca8b7cb9bbd29bc1ed353fd8a15cc4f4ed5ed19fcec36fde6f"
+      },
       "source": {
         "authors": [
           "Josef Florian",
@@ -35,7 +59,7 @@
         "revision": "331931956238d4c97fc60e064fe8d4d8b198e319",
         "sha256": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e8dc2b6fa66afca8b7cb9bbd29bc1ed353fd8a15cc4f4ed5ed19fcec36fde6f"
     }
   }
