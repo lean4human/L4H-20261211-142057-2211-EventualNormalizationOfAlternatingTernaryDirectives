@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=\\{0,1,2\\}$, let $R$ be reversal on $A^*$, and let $E_i$ reverse the word and exchange the two letters of $A\\setminus\\{i\\}$ while fixing $i$. Let $G=\\{R,E_0,E_1,E_2\\}$.",
+      "id": "alphabet-antimorphisms",
+      "lean_fragment": "let alphabet := Fin 3\n  let reflect (perm : alphabet → alphabet) (word : List alphabet) : List alphabet :=\n    (word.map perm).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any letters $a,b\\in A$ and any $\\vartheta\\in\\{E_0,E_1,E_2\\}$ with $\\vartheta(a)=b$, allowing $a=b$. Take any finite directive prefixes $v$ over $A$ and $\\sigma$ over $G$ with $|v|=|\\sigma|$. Use the directive bi-sequence from Corollary Nine in the form\n$$\n(\\Delta,\\Theta)=\\bigl(v(ab)^\\omega,\\ \\sigma(R\\vartheta)^\\omega\\bigr).\n$$",
+      "id": "paired-alternating-tail",
+      "lean_fragment": "∀ (k : ℕ) (a b : alphabet) (exchange : alphabet → alphabet)\n    (delta : ℕ → alphabet) (sigma : ℕ → alphabet → alphabet)\n    (u : ℕ → alphabet) (W : ℕ → List alphabet),\n    Function.Involutive exchange →\n    (∃ x : alphabet, exchange x ≠ x) →\n    exchange a = b →\n    (∀ n : ℕ, Function.Involutive (sigma n)) →\n    (∀ j : ℕ,\n      delta (k + 2 * j + 1) = a ∧ sigma (k + 2 * j + 1) = id ∧\n      delta (k + 2 * j + 2) = b ∧ sigma (k + 2 * j + 2) = exchange) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closure $x^\\eta$ is the shortest finite word fixed by $\\eta$ and having $x$ as a prefix.",
+      "id": "shortest-fixed-extension",
+      "lean_fragment": "let startsWith (word initial : List alphabet) : Prop :=\n    ∃ suffix : List alphabet, word = initial ++ suffix\n  let isClosure (perm : alphabet → alphabet) (initial word : List alphabet) : Prop :=\n    startsWith word initial ∧ reflect perm word = word ∧\n      ∀ other : List alphabet, startsWith other initial → reflect perm other = other →\n        word.length ≤ other.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The construction sets $w_0=\\varepsilon$ and $w_{n+1}=(w_n\\delta_{n+1})^{\\vartheta_{n+1}}$ for $n\\geq 0$.",
+      "id": "closure-iteration",
+      "lean_fragment": "W 0 = [] →\n    (∀ n : ℕ, isClosure (sigma (n + 1)) (W n ++ [delta (n + 1)]) (W (n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $w_n$ is a prefix of $u$, and their lengths grow without bound.",
+      "id": "generated-limit",
+      "lean_fragment": "(∀ n : ℕ, W n = readPrefix u (W n).length) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a stage $N\\geq 0$ such that for every finite prefix $p$ of $u$, if $|p|>|w_N|$ and $\\eta(p)=p$ for some $\\eta\\in G$, then $p=w_n$ for some $n>N$?",
+      "id": "uniform-cutoff-and-stage-coverage",
+      "lean_fragment": "∃ N : ℕ, ∀ m : ℕ, (W N).length < m →\n      (∃ perm : alphabet → alphabet,\n        Function.Involutive perm ∧ reflect perm (readPrefix u m) = readPrefix u m) →\n      ∃ n : ℕ, N < n ∧ W n = readPrefix u m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-331931956238d4c97fc60e064fe8d4d8b198e319",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the alternating directive and its closure stages and tests whether they exhaust the sufficiently long prefixes fixed by any one of the four ternary involutory antimorphisms.",
+      "credit": "Josef Florian and Ľubomíra Dvořáková posed the question after Corollary Nine of the first arXiv version. Their Lemma Ten covers prefixes with the specified next letter and their Proposition Twenty-Two proves periodicity for these alternating tails.",
+      "motivation": "The authors ask whether their specific alternating directive already captures every sufficiently long pseudopalindromic prefix of the word it generates.",
+      "statement": "Let $A=\\{0,1,2\\}$, let $R$ be reversal on $A^*$, and let $E_i$ reverse the word and exchange the two letters of $A\\setminus\\{i\\}$ while fixing $i$. Let $G=\\{R,E_0,E_1,E_2\\}$.\n\nTake any letters $a,b\\in A$ and any $\\vartheta\\in\\{E_0,E_1,E_2\\}$ with $\\vartheta(a)=b$, allowing $a=b$. Take any finite directive prefixes $v$ over $A$ and $\\sigma$ over $G$ with $|v|=|\\sigma|$. Use the directive bi-sequence from Corollary Nine in the form\n$$\n(\\Delta,\\Theta)=\\bigl(v(ab)^\\omega,\\ \\sigma(R\\vartheta)^\\omega\\bigr).\n$$\nWrite $u$ for its generated word and $(w_n)_{n\\geq 0}$ for its closure stages. Is this same directive eventually normalized? That is, does there exist a stage $N\\geq 0$ such that for every finite prefix $p$ of $u$, if $|p|>|w_N|$ and $\\eta(p)=p$ for some $\\eta\\in G$, then $p=w_n$ for some $n>N$?",
+      "title": "Eventual Normalization of Alternating Ternary Directives"
+    },
+    "zh": {
+      "contribution": "目标固定交替指令及其闭包阶段，并检验该阶段序列能否覆盖被三元字母表上任一对合反同态固定的所有充分长前缀。",
+      "credit": "Josef Florian 与 Ľubomíra Dvořáková 在预印本第一版推论九后提出此问。引理十覆盖具有指定后随字母的前缀，命题二十二证明这类交替尾生成的词具有周期性。",
+      "motivation": "原作者追问推论九构造的那条交替指令本身是否已经覆盖所有充分长的伪回文前缀。",
+      "statement": "设 $A=\\{0,1,2\\}$。记 $R$ 为 $A^*$ 上的反转，记 $E_i$ 为反转有限词并交换 $A\\setminus\\{i\\}$ 中的两个字母、固定字母 $i$ 的映射。令 $G=\\{R,E_0,E_1,E_2\\}$。\n\n任取字母 $a,b\\in A$ 及 $\\vartheta\\in\\{E_0,E_1,E_2\\}$，使得 $\\vartheta(a)=b$，其中允许 $a=b$。任取分别在 $A$ 和 $G$ 上取值的有限指令前段 $v$ 与 $\\sigma$，满足 $|v|=|\\sigma|$。考虑推论九中形如下式的指令双序列\n$$\n(\\Delta,\\Theta)=\\bigl(v(ab)^\\omega,\\ \\sigma(R\\vartheta)^\\omega\\bigr).\n$$\n记 $u$ 为其生成的无限词，$(w_n)_{n\\geq 0}$ 为各步闭包所得的前缀。这条给定指令双序列是否最终归一化？具体而言，是否存在阶段 $N\\geq 0$，使得对 $u$ 的每个有限前缀 $p$，只要 $|p|>|w_N|$ 且有某个 $\\eta\\in G$ 满足 $\\eta(p)=p$，就存在 $n>N$ 使得 $p=w_n$？",
+      "title": "三元字母表上交替指令双序列的最终归一化"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142057-2211-EventualNormalizationOfAlternatingTernaryDirectives",
+  "review_scope": {
+    "boundary_cases": "The common finite prefix may be empty, the two tail letters may coincide, and the cutoff may be zero. The word can use fewer than three letters.",
+    "correspondence": {
+      "conclusion": "There is a single stage cutoff. Every longer finite prefix fixed by any of the four involutory antimorphisms must occur as a later stage of the given directive.",
+      "correspondence": "Finite prefixes of the generated word are determined by their lengths, so quantifying over lengths with a fixed-word condition describes the requested prefixes.",
+      "definitions": "The four antimorphisms, shortest fixed extension and construction from the empty word agree with printed pages Three through Six.",
+      "hypotheses": "The alphabet has three letters and the directives have equal length initial segments followed by the specified alternating pairs. The generated stages use those same directives.",
+      "reviewer": "site-review-My-inmQ0b2tV5iPppKQtna4J3Q3izZYCerZHKekyv-k",
+      "scope": "This is the independently posed question on printed page Eight and applies to the alternating output of the construction. It includes any word support on the fixed alphabet.",
+      "source_statement": "Between Corollary Nine and Lemma Ten the authors ask whether their constructed alternating directive becomes normalized from some stage onward."
+    },
+    "dependencies": "The target encodes the definitions in Mathlib. Lemma Ten gives partial prefix coverage and Proposition Twenty-Two establishes periodicity.",
+    "domains": "Letters occupy a three-element finite type, words are lists, and infinite words, directives and stages are indexed by natural numbers.",
+    "nonvacuity": "An exchange fixing a repeated letter gives a valid constant-word directive. Example Twenty-Three has distinct alternating letters.",
+    "preparer": "site-publication-331931956238d4c97fc60e064fe8d4d8b198e319",
+    "reviewer": "site-review-My-inmQ0b2tV5iPppKQtna4J3Q3izZYCerZHKekyv-k",
+    "source_sha256": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325",
+    "target_digest": "7e8dc2b6fa66afca8b7cb9bbd29bc1ed353fd8a15cc4f4ed5ed19fcec36fde6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Josef Florian",
+      "Ľubomíra Dvořáková"
+    ],
+    "locator": "First arXiv version, Section Three, subsection Three, printed page Eight, the paragraph between Corollary Nine and Lemma Ten.",
+    "path": "README.md",
+    "prior_credit": "Josef Florian and Ľubomíra Dvořáková posed the question after establishing an equivalent alternating directive in Corollary Nine. Their Lemma Ten covers ordinary palindromic prefixes followed by the designated letter and exchange-palindromic prefixes followed by the corresponding letter. Their Proposition Twenty-Two proves periodicity for this class of directives.",
+    "revision": "331931956238d4c97fc60e064fe8d4d8b198e319",
+    "sha256": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325"
+  },
+  "source_digest": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325",
+  "sources": {
+    "README.md": {
+      "sha256": "992eeb08eef08f1fdc7668ce65d8efdca2fb271515dcfa24d9643104cf3c2325"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let alphabet := Fin 3\n  let reflect (perm : alphabet → alphabet) (word : List alphabet) : List alphabet :=\n    (word.map perm).reverse\n  let readPrefix (u : ℕ → alphabet) (length : ℕ) : List alphabet :=\n    List.ofFn (fun i : Fin length => u i.val)\n  let startsWith (word initial : List alphabet) : Prop :=\n    ∃ suffix : List alphabet, word = initial ++ suffix\n  let isClosure (perm : alphabet → alphabet) (initial word : List alphabet) : Prop :=\n    startsWith word initial ∧ reflect perm word = word ∧\n      ∀ other : List alphabet, startsWith other initial → reflect perm other = other →\n        word.length ≤ other.length\n  ∀ (k : ℕ) (a b : alphabet) (exchange : alphabet → alphabet)\n    (delta : ℕ → alphabet) (sigma : ℕ → alphabet → alphabet)\n    (u : ℕ → alphabet) (W : ℕ → List alphabet),\n    Function.Involutive exchange →\n    (∃ x : alphabet, exchange x ≠ x) →\n    exchange a = b →\n    (∀ n : ℕ, Function.Involutive (sigma n)) →\n    (∀ j : ℕ,\n      delta (k + 2 * j + 1) = a ∧ sigma (k + 2 * j + 1) = id ∧\n      delta (k + 2 * j + 2) = b ∧ sigma (k + 2 * j + 2) = exchange) →\n    W 0 = [] →\n    (∀ n : ℕ, isClosure (sigma (n + 1)) (W n ++ [delta (n + 1)]) (W (n + 1))) →\n    (∀ n : ℕ, W n = readPrefix u (W n).length) →\n    ∃ N : ℕ, ∀ m : ℕ, (W N).length < m →\n      (∃ perm : alphabet → alphabet,\n        Function.Involutive perm ∧ reflect perm (readPrefix u m) = readPrefix u m) →\n      ∃ n : ℕ, N < n ∧ W n = readPrefix u m\n",
+    "state": "preparing",
+    "target_digest": "7e8dc2b6fa66afca8b7cb9bbd29bc1ed353fd8a15cc4f4ed5ed19fcec36fde6f"
+  },
+  "target_id": "proposition"
+}
